@@ -42,6 +42,7 @@ Phonon2D provides developers with an open-source toolset for integrating complex
 
 
 ## High-Level Architecture
-<img width="3962" height="1346" alt="Phonon2D Architecture" src="https://github.com/user-attachments/assets/986b11d1-6820-4d3f-8f3b-47a71063b78d" />
+<img width="3382" height="1104" alt="Phonon2D Architecture" src="https://github.com/user-attachments/assets/763d002e-e93b-4047-9166-67ddc62779dc" />
+
 
 
