@@ -21,10 +21,12 @@ Phonon2D provides developers with an open-source toolset for integrating complex
 **Languages** : C++17, GDScript <br>
 **Engine** : Godot <br>
 **Software Type**: GDExtension - A library of Phonon2D nodes <br>
-**Dimension** : 2D (for now) <br>
+**Dimension** : 2D <br>
 
 ## Library Structure
 `Phonon Packet`: Object that acts as the sound bouncing around.
+
+`PhononWorld2D`: One per scene, governs general logic for all phonons in that scene e.g. dot size, trail length, colour, draw on or off.
 
 `PhononEmitter2D`: a Node2D that ‘makes’ the phonons at a point. Set its `stream` and call `play()` (like an AudioStreamPlayer2D), but it makes no sound itself: the `PhononListener2D` plays the stream when the phonons reach it.
 
@@ -32,11 +34,15 @@ Phonon2D provides developers with an open-source toolset for integrating complex
 
 `PhononSensor2D`: Detects phonons, and emits signals if certain conditions are met e.g. frequency, intensity, time-window (what allows the game mechanic side of things).
 
+`PhononCollisionShape2D`: Inherits from Godot’s collision shape 2D, allows a phonon material to be applied to it.
+
 `PhononMaterial`: Material resource that can be applied to 2D sprites and tilemaps, which defines how that material interacts with sound e.g. foam being very absorbing.
 
 `Absorption Type`: PhononMaterial property, deciding how absorbing the material is based on material options + parameters.
 
 
 ## High-Level Architecture
-<img width="1774" height="1004" alt="image" src="https://github.com/user-attachments/assets/200e3d1f-0918-4782-8fcf-c4b370a686b2" />
+<img width="3382" height="1104" alt="Phonon2D Architecture" src="https://github.com/user-attachments/assets/763d002e-e93b-4047-9166-67ddc62779dc" />
+
+
 
