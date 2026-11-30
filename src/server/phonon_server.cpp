@@ -1,5 +1,6 @@
 #include "server/phonon_server.h"
 #include "nodes/phonon_receiver.h"
+#include "server/phonon_packet.h"
 #include "nodes/phonon_collision_shape_2d.h"
 #include "resources/phonon_material.h"
 #include "debug/ScopeTimer.h"
@@ -91,11 +92,7 @@ PhononPacket *PhononServer::spawn_packet(const Vector2 &p_position, const Vector
 	packet->position = p_position;
 	packet->direction = p_direction.normalized(); // direction is always a unit vector
 	packet->energy = p_emission.loudness; // starts as loud as the emitter, walls and air drain it
-	packet->emission_id = p_emission.id;
-	packet->share = p_emission.share;
-	packet->frequency = p_emission.frequency;
-	packet->tag = p_emission.tag;
-	packet->source = p_emission.source;
+	packet->per_emission = p_emission;
 	return packet;
 }
 
@@ -212,15 +209,17 @@ void PhononServer::detect_receivers(const PhononPacket &p_packet, const StepStar
 			continue; // passed by without touching
 		}
 
+		const EmissionInfo &packet_emission = p_packet.per_emission;
+		
 		PhononHit hit;
 		hit.time = static_cast<float>(sim_time);
-		hit.energy = p_start.energy * p_packet.share; // energy left, split across the wavefront's packets
-		hit.frequency = p_packet.frequency;
+		hit.energy = p_start.energy * packet_emission.share; // energy left, split across the wavefront's packets
+		hit.frequency = packet_emission.frequency;
 		hit.direction = p_start.direction;
 		hit.bounces = p_start.bounce_count;
-		hit.emission_id = p_packet.emission_id;
-		hit.tag = p_packet.tag;
-	hit.source = p_packet.source;
+		hit.emission_id = packet_emission.emission_id;
+		hit.tag = packet_emission.tag;
+	hit.source = packet_emission.source;
 		circle.receiver->add_hit(hit);
 	}
 }

@@ -1,5 +1,6 @@
 #include "nodes/phonon_emitter_2d.h"
 #include "server/phonon_server.h"
+#include "server/phonon_packet.h"
 
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/core/class_db.hpp>
@@ -49,8 +50,8 @@ void PhononEmitter2D::play() {
 
 	// What every packet of this sound shares. Loudness is each packet's starting energy (so louder lives longer);
 	// each packet stands for an equal share of the wavefront when it hits a receiver.
-	PhononServer::EmissionInfo emission;
-	emission.id = server->new_emission_id();
+	EmissionInfo emission;
+	emission.emission_id = server->new_emission_id();
 	emission.loudness = loudness;
 	emission.share = 1.0f / static_cast<float>(packet_count);
 	emission.frequency = frequency;

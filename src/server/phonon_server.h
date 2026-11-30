@@ -41,16 +41,6 @@ public:
 	bool is_profiling_enabled() const;
 
 	// Emitter API -----------------------------------------------------------------------
-	// Everything shared by every packet of one emitter play() call
-	struct EmissionInfo {
-		uint32_t id = 0;     // from new_emission_id()
-		float loudness = 0.0f;  // the emitter's loudness: each packet's starting energy
-		float share = 0.0f;     // 1 / packet_count
-		float frequency = 0.0f; // gameplay label in Hz
-		StringName tag;
-		ObjectID source;
-	};
-
 	// Call once per emit, before spawning its packets. Unique id so receivers can group hits by sound.
 	uint32_t new_emission_id();
 

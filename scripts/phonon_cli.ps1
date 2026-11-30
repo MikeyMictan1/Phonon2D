@@ -24,9 +24,12 @@ function Show-Help {
 }
 
 function Invoke-Build {
-	$scons = Join-Path $root ".venv\Scripts\scons.exe"
-	if (-not (Test-Path $scons)) {
-		Write-Host "SCons not found at $scons" -ForegroundColor Red
+	# Run SCons through the venv's python rather than .venv\Scripts\scons.exe: pip's scons.exe launcher is
+	# unsigned, so Windows Smart App Control intermittently blocks it ("An Application Control policy has
+	# blocked this file"). python.exe is signed and isn't affected.
+	$python = Join-Path $root ".venv\Scripts\python.exe"
+	if (-not (Test-Path $python) -or -not (Test-Path (Join-Path $root ".venv\Lib\site-packages\SCons"))) {
+		Write-Host "SCons not found in $root\.venv" -ForegroundColor Red
 		Write-Host "Create the venv first:  py -m venv .venv  then  .venv\Scripts\pip install scons"
 		exit 1
 	}
@@ -46,7 +49,7 @@ function Invoke-Build {
 	Write-Host "scons $($sconsArgs -join ' ')" -ForegroundColor Cyan
 	Push-Location $root
 	try {
-		& $scons @sconsArgs
+		& $python -m SCons @sconsArgs
 		exit $LASTEXITCODE
 	} finally {
 		Pop-Location
