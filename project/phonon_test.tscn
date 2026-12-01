@@ -180,7 +180,7 @@ theme_override_font_sizes/font_size = 50
 text = "."
 
 [node name="PhononSensor2D" type="PhononSensor2D" parent="." unique_id=862836276]
-conditions = Array[PhononSensorCondition]([ExtResource("2_0tkop")])
+conditions = Array[PhononSensorCondition]([ExtResource("2_0tkop"), null])
 radius = 49.5
 debug_color = Color(8.663535e-07, 0.5861948, 0.7267994, 0.8)
 position = Vector2(150, 146)

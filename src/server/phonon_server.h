@@ -117,7 +117,7 @@ private:
 	float speed_of_sound = 343.0f; // units per second (decide: pixels or metres?)
 	float cull_threshold = 0.01f;  // packets whose energy drops below this are recycled
 	int max_bounces = 8;
-	float max_distance = 2000.0f;
+	float max_distance = 10000.0f;
 	uint32_t collision_mask = 1u << 4; // physics layer 5 ("phonon"): only these colliders affect sound
 	float default_absorption = 0.1f;
 	float air_absorption = 0.001f;
