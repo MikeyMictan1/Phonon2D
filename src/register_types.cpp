@@ -17,6 +17,10 @@
 #include "resources/phonon_sensor_condition.h"
 #include "server/phonon_server.h"
 
+#ifdef PHONON_TESTS
+#include "test_runner.h"
+#endif
+
 using namespace godot;
 
 // The one PhononServer instance, owned by the extension for its whole lifetime
@@ -45,6 +49,10 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(PhononSensor2D);
 	GDREGISTER_CLASS(PhononWorld2D);
 	GDREGISTER_CLASS(PhononCollisionShape2D);
+#ifdef PHONON_TESTS
+	// Unit tests (tests=yes builds only): run by project/tests/run.gd
+	GDREGISTER_ABSTRACT_CLASS(PhononTestRunner);
+#endif
 
 	// Create the server after its class is registered, then expose it to GDScript by name
 	phonon_server = memnew(PhononServer);
