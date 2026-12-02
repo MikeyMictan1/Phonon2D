@@ -41,16 +41,6 @@ public:
 	bool is_profiling_enabled() const;
 
 	// Emitter API -----------------------------------------------------------------------
-	// Everything shared by every packet of one emitter play() call
-	struct EmissionInfo {
-		uint32_t id = 0;     // from new_emission_id()
-		float loudness = 0.0f;  // the emitter's loudness: each packet's starting energy
-		float share = 0.0f;     // 1 / packet_count
-		float frequency = 0.0f; // gameplay label in Hz
-		StringName tag;
-		ObjectID source;
-	};
-
 	// Call once per emit, before spawning its packets. Unique id so receivers can group hits by sound.
 	uint32_t new_emission_id();
 
@@ -127,7 +117,7 @@ private:
 	float speed_of_sound = 343.0f; // units per second (decide: pixels or metres?)
 	float cull_threshold = 0.01f;  // packets whose energy drops below this are recycled
 	int max_bounces = 8;
-	float max_distance = 2000.0f;
+	float max_distance = 10000.0f;
 	uint32_t collision_mask = 1u << 4; // physics layer 5 ("phonon"): only these colliders affect sound
 	float default_absorption = 0.1f;
 	float air_absorption = 0.001f;

@@ -108,8 +108,8 @@ color = Color(0.53, 0.53, 0.5, 1)
 [node name="PhononEmitter2D" type="PhononEmitter2D" parent="." unique_id=216835246]
 stream = ExtResource("3_pluck")
 packet_count = 1024
-loudness = 100.0
-position = Vector2(350, 324)
+loudness = 10.0
+position = Vector2(519, 327)
 script = ExtResource("2_q03jm")
 
 [node name="PhononWorld2D" type="PhononWorld2D" parent="." unique_id=1427631798]
@@ -118,25 +118,69 @@ trail_length = 2.0
 min_alpha = 0.0
 
 [node name="Label" type="Label" parent="." unique_id=357083650]
-offset_left = 32.0
-offset_top = 28.0
-offset_right = 400.0
-offset_bottom = 80.0
+offset_left = 735.0
+offset_top = 15.9999695
+offset_right = 1103.0
+offset_bottom = 70.99997
+theme_override_font_sizes/font_size = 30
 
 [node name="Label2" type="Label" parent="." unique_id=573929885]
-offset_left = 753.0
-offset_top = 30.0
-offset_right = 1121.0
-offset_bottom = 82.0
+offset_left = 734.0
+offset_top = 60.0
+offset_right = 1102.0
+offset_bottom = 115.0
+theme_override_font_sizes/font_size = 30
 
 [node name="Label3" type="Label" parent="." unique_id=1342221147]
-offset_left = 751.0
-offset_top = 117.0
-offset_right = 1119.0
-offset_bottom = 169.0
+visible = false
+offset_left = 763.0
+offset_top = 574.0
+offset_right = 1131.0
+offset_bottom = 626.0
+
+[node name="sensor" type="Label" parent="." unique_id=1039578412]
+offset_left = 96.0
+offset_top = 235.99997
+offset_right = 464.0
+offset_bottom = 287.99997
+theme_override_font_sizes/font_size = 30
+text = "Sensor"
+
+[node name="listener" type="Label" parent="." unique_id=516142218]
+offset_left = 93.0
+offset_top = 522.0
+offset_right = 461.0
+offset_bottom = 574.0
+theme_override_font_sizes/font_size = 30
+text = "Listener"
+
+[node name="emitter" type="Label" parent="." unique_id=218351149]
+offset_left = 471.0
+offset_top = 332.99997
+offset_right = 839.0
+offset_bottom = 384.99997
+theme_override_font_sizes/font_size = 30
+text = "Emitter"
+
+[node name="absorbing wall" type="Label" parent="." unique_id=709780867]
+offset_left = 1125.0
+offset_top = 434.0
+offset_right = 1493.0
+offset_bottom = 486.0
+rotation = -1.5703917
+theme_override_font_sizes/font_size = 22
+text = "Absorbing Wall"
+
+[node name="emitter dot" type="Label" parent="." unique_id=452082443]
+offset_left = 512.0
+offset_top = 276.0
+offset_right = 880.0
+offset_bottom = 345.0
+theme_override_font_sizes/font_size = 50
+text = "."
 
 [node name="PhononSensor2D" type="PhononSensor2D" parent="." unique_id=862836276]
-conditions = Array[PhononSensorCondition]([ExtResource("2_0tkop")])
+conditions = Array[PhononSensorCondition]([ExtResource("2_0tkop"), null])
 radius = 49.5
 debug_color = Color(8.663535e-07, 0.5861948, 0.7267994, 0.8)
 position = Vector2(150, 146)

@@ -31,7 +31,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	label.text = "Active packets: %d\nSpace: emit   Click: emit at mouse" % PhononServer.get_active_packet_count()
+	label.text = "Active packets: %d\n" % PhononServer.get_active_packet_count()
 	label2.text = "Sensor packets: %d\nListener voices playing: %d" % [sensor.get_hit_count(), listener.get_playing_voice_count()]
 
 func _on_phonon_sensor_2d_triggered(condition: PhononSensorCondition, energy: float) -> void:
